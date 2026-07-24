@@ -46,8 +46,9 @@ footer a{
     margin-right: 20px;
 }
 .card-container {
-    display: flex;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    column-gap: 10px;
     margin: 30px;
 }
 .card {
@@ -55,5 +56,11 @@ footer a{
     padding: 20px;
     border-radius: 10px;
     text-align: center;
-    width: 30%;
+    width: 100%;
+}
+
+h2{
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-align: center;
 }
