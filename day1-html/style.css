@@ -39,7 +39,14 @@ footer{
     color: white;
     text-align: center;
     padding: 15px;
-}
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+  }
+  
 footer a{
     color: white;
     text-decoration: none;
