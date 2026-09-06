@@ -89,3 +89,15 @@ const printNumbers = (...args) => {
 
 printNumbers(1, 2, 3, 4);
 
+
+const delayedTask = () => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve("Task completed");
+    }, 2000);
+  });
+};
+
+delayedTask().then((message) => {
+  console.log(message);
+});
