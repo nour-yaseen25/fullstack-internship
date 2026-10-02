@@ -18,17 +18,28 @@ console.log(error.message);
 
 getData();
 
-const WeatherForm=document.getElementById("weatherForm");
-const searchInput=document.getElementById("search");
-const results = document.getElementById("results");
+class weather{
+  constructor(){
+    this.WeatherForm=document.getElementById("weatherForm");
+this.search=document.getElementById("search");
+this.results = document.getElementById("results");
+this.WeatherForm.addEventListener("submit",(event) => {
+this.getweather(event);
+});
+  }
 
-WeatherForm.addEventListener("submit",async function (event) {
-  
+  async getweather(event){
    event.preventDefault();
 
-    try {
-        const city = search.value;
+   this.results.innerHTML = "Loading...";
 
+    try {
+        const city = this.search.value.trim();
+
+  if (city === "") {
+        this.results.innerHTML = "Please enter a city name.";
+        return;
+    }
         const geoResponse = await fetch(
             `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`
         );
@@ -44,7 +55,7 @@ WeatherForm.addEventListener("submit",async function (event) {
         console.log(geoData);
 
         if (!geoData.results) {
-            results.innerHTML = "City not found";
+            this.results.innerHTML = "City not found";
             return;
         }
 
@@ -62,14 +73,27 @@ WeatherForm.addEventListener("submit",async function (event) {
         }
 
         const weatherData = await weatherResponse.json();
+        console.log(weatherData);
 
-        results.innerHTML = `
-            <h2>${geoData.results[0].name}</h2>
-            <p>Temperature: ${weatherData.current.temperature_2m} °C</p>
-        `;
+       this.results.innerHTML = `
+    <div class="weather-card">
+        <h2>${geoData.results[0].name}</h2>
 
+        <div class="weather-info">
+            <div>
+                <span>🌡️</span>
+                <p>Temperature</p>
+                <strong>${weatherData.current.temperature_2m} °C</strong>
+            </div>
+        </div>
+    </div>
+`;
     } catch (error) {
-        results.innerHTML = "Something went wrong";
+        this.results.innerHTML = "Something went wrong";
         console.log(error);
     }
-});
+}
+
+}
+
+const app=new weather();
